@@ -1,0 +1,50 @@
+[
+    {
+      "question": "When was CompanyX founded?",
+      "expected_source": "company_faq.txt"
+    },
+    {
+      "question": "How many customers does CompanyX serve?",
+      "expected_source": "company_faq.txt"
+    },
+    {
+      "question": "What is included in the Growth Plan?",
+      "expected_source": "company_faq.txt"
+    },
+    {
+      "question": "Does CompanyX have SOC 2 certification?",
+      "expected_source": "company_faq.txt"
+    },
+    {
+      "question": "How do you define code blocks in Python?",
+      "expected_source": "python_tips.txt"
+    },
+    {
+      "question": "What is the difference between a list and a dictionary?",
+      "expected_source": "python_tips.txt"
+    },
+    {
+      "question": "Why should I use the with statement in Python?",
+      "expected_source": "python_tips.txt"
+    },
+    {
+      "question": "How can I create a virtual environment in Python?",
+      "expected_source": "python_tips.txt"
+    },
+    {
+      "question": "How many minutes of exercise are recommended per week?",
+      "expected_source": "healthy_lifestyle.txt"
+    },
+    {
+      "question": "How many hours of sleep do most adults need?",
+      "expected_source": "healthy_lifestyle.txt"
+    },
+    {
+      "question": "What foods should be limited for better long-term health?",
+      "expected_source": "healthy_lifestyle.txt"
+    },
+    {
+      "question": "What are some stress management techniques?",
+      "expected_source": "healthy_lifestyle.txt"
+    }
+  ]

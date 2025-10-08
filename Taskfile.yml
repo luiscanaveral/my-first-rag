@@ -1,0 +1,41 @@
+# https://taskfile.dev
+
+version: '3'
+
+vars:
+  GREETING: Hello, World!
+
+dotenv: ['.env']
+
+tasks:
+  default:
+    cmds:
+      - echo "{{.GREETING}}"
+    silent: true
+  init:
+    cmds:
+      - python -m venv .venv
+      - source .venv/bin/activate
+      - pip install --upgrade pip
+      - pip install -r requirements.txt
+  fix-path:
+    cmds:
+      - export PYTHONPATH=src
+  format:
+    cmds:
+      - black src
+      - isort src 
+  ff:run:
+    cmds:
+      - streamlit run src/rag/flat_file_approach/app.py
+  ff:ingest:
+    cmds:
+      - python -m rag.flat_file_approach.ingest
+  ff:evaluate:
+    cmds:
+      - python  -m src.rag.flat_file_approach.evaluate
+  ff:evaluate_with_rag:
+    deps:
+      - fix-path
+    cmds:
+      - python src/flat_file_approach/evaluate_with_rag.py

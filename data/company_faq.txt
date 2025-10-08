@@ -1,0 +1,14 @@
+CompanyX was founded in 2015 in Bogotá, Colombia.  
+Our main product is a SaaS platform that helps retailers manage their inventory in real-time.  
+We currently serve more than 1,200 customers across Latin America.  
+
+Customer support is available 24/7 through chat and email.  
+Enterprise clients have a dedicated account manager.  
+
+Pricing:  
+- Starter Plan: $99/month, includes up to 3 users.  
+- Growth Plan: $299/month, includes up to 15 users.  
+- Enterprise Plan: Custom pricing.  
+
+Security: All customer data is encrypted at rest and in transit.  
+We are SOC 2 Type II certified.

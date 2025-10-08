@@ -1,0 +1,14 @@
+Python uses indentation instead of braces to define code blocks.  
+By default, each level of indentation uses 4 spaces.  
+
+A list in Python is a mutable collection type.  
+You can create a list using square brackets, e.g. my_list = [1, 2, 3].  
+
+Dictionaries are key-value mappings.  
+You can access a value by its key, e.g. my_dict["name"].  
+
+The "with" statement in Python is used to manage resources, like files.  
+It automatically closes the file when the block ends.  
+
+Python supports virtual environments through the venv module.  
+This allows you to isolate project dependencies.

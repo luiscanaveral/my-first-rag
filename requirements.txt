@@ -1,0 +1,15 @@
+
+sentence-transformers
+faiss-cpu
+
+openai
+
+streamlit
+pandas
+
+sqlalchemy 
+psycopg2-binary 
+pgvector
+
+black
+isort
