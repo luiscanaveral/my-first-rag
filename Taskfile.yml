@@ -2,10 +2,13 @@
 
 version: '3'
 
+dotenv: ['.env']
+
 vars:
   GREETING: Hello, World!
+  pg_conn_string: |
+    postgresql+psycopg2://{{.db_username}}:{{.db_password}}@{{.db_host}}:{{.db_port}}/{{.db_name}}
 
-dotenv: ['.env']
 
 tasks:
   default:
@@ -39,3 +42,29 @@ tasks:
       - fix-path
     cmds:
       - python src/flat_file_approach/evaluate_with_rag.py
+  db:init:
+    cmds:
+      - docker compose up -d
+  db:feed:
+    cmds:
+      - export PG_CONN_STRING={{.pg_conn_string}}
+      - python -m rag.db_vector_approach.feed
+  db:rebuild:
+    cmds:
+      - docker compose down -v
+      - docker compose up -d --build
+      - docker logs rag-db -f
+  db:logs:
+    cmds:
+      - docker logs rag-db
+  mix:ingest:
+    cmds:
+      - export PG_CONN_STRING={{.pg_conn_string}}
+      - python -m rag.db_vector_approach.ingest_pipeline
+  mix:run:
+    cmds:
+      - streamlit run src/rag/db_vector_approach/app.py
+
+  simple:run:
+    cmds:
+      - streamlit run src/rag/simple_faiis/app.py

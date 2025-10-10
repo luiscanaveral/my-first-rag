@@ -8,8 +8,14 @@ streamlit
 pandas
 
 sqlalchemy 
+faker
 psycopg2-binary 
 pgvector
 
 black
 isort
+
+
+langchain
+langchain_community
+langchain_openai

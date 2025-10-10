@@ -4,10 +4,9 @@ import json
 import pickle
 
 import faiss
+from _konstants import *
 from search_and_rag import answer_rag
 from sentence_transformers import SentenceTransformer, util
-
-from _konstants import *
 
 
 def load_index():
