@@ -1,0 +1,16 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug ingest_pipeline",
+            "type": "python",
+            "request": "launch",
+            "module": "rag.db_vector_approach.ingest_pipeline",
+            "justMyCode": false, 
+            "console": "integratedTerminal"
+        }
+    ]
+}

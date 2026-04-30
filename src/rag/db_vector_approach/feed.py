@@ -6,7 +6,7 @@ from sentence_transformers import SentenceTransformer
 from sqlalchemy import Column, Integer, Text, create_engine, text
 from sqlalchemy.orm import declarative_base, sessionmaker
 
-from rag._konstants import *
+from common._konstants import *
 
 from ._orm import Base, Document, OrderDocument
 

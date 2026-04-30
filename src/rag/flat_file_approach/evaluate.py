@@ -5,7 +5,7 @@ import pickle
 import faiss
 from sentence_transformers import SentenceTransformer
 
-from rag._konstants import *
+from common._konstants import *
 
 
 def load_index():

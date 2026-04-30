@@ -6,65 +6,80 @@ dotenv: ['.env']
 
 vars:
   GREETING: Hello, World!
+  python: .venv/bin/python
+  pip: .venv/bin/pip
   pg_conn_string: |
     postgresql+psycopg2://{{.db_username}}:{{.db_password}}@{{.db_host}}:{{.db_port}}/{{.db_name}}
 
 
+includes:
+  db:
+    dir: ./
+    taskfile: .tasks/db.tasks.yml
+  
+
 tasks:
   default:
+    desc: List all available tasks
     cmds:
-      - echo "{{.GREETING}}"
+      - task --list-all
     silent: true
   init:
+    desc: Initialize project environment and install dependencies
     cmds:
-      - python -m venv .venv
-      - source .venv/bin/activate
-      - pip install --upgrade pip
-      - pip install -r requirements.txt
-  fix-path:
-    cmds:
-      - export PYTHONPATH=src
+      - "{{.python}} -m venv .venv"
+      - "{{.pip}} install --upgrade pip"
+      - "{{.pip}} install -r requirements.txt"
+      - echo "Virtual environment created. Run 'source .venv/bin/activate' to activate it." 
   format:
+    desc: Format code using black and isort
     cmds:
       - black src
-      - isort src 
+      - isort src
+  lint:
+    desc: Run pylint to check code quality
+    cmds:
+      - "{{.python}} -m pylint --disable=C,W,R --enable=E,F --output-format=colorized src"
   ff:run:
+    desc: Run the flat file RAG approach Streamlit app
     cmds:
       - streamlit run src/rag/flat_file_approach/app.py
   ff:ingest:
+    desc: Ingest documents for flat file RAG approach
     cmds:
-      - python -m rag.flat_file_approach.ingest
+      - "{{.python}} -m rag.flat_file_approach.ingest"
   ff:evaluate:
+    desc: Evaluate the flat file RAG approach
     cmds:
-      - python  -m src.rag.flat_file_approach.evaluate
+      - "{{.python}} -m src.rag.flat_file_approach.evaluate"
   ff:evaluate_with_rag:
-    deps:
-      - fix-path
+    desc: Evaluate flat file approach with RAG
     cmds:
-      - python src/flat_file_approach/evaluate_with_rag.py
-  db:init:
-    cmds:
-      - docker compose up -d
-  db:feed:
-    cmds:
-      - export PG_CONN_STRING={{.pg_conn_string}}
-      - python -m rag.db_vector_approach.feed
-  db:rebuild:
-    cmds:
-      - docker compose down -v
-      - docker compose up -d --build
-      - docker logs rag-db -f
-  db:logs:
-    cmds:
-      - docker logs rag-db
+      - "{{.python}} src/flat_file_approach/evaluate_with_rag.py"
   mix:ingest:
+    desc: Ingest data into PostgreSQL with vector embeddings
     cmds:
       - export PG_CONN_STRING={{.pg_conn_string}}
-      - python -m rag.db_vector_approach.ingest_pipeline
+      - "{{.python}} -m rag.db_vector_approach.ingest_pipeline"
   mix:run:
+    desc: Run the database vector RAG approach Streamlit app
     cmds:
       - streamlit run src/rag/db_vector_approach/app.py
 
   simple:run:
+    desc: Run the simple FAISS RAG approach Streamlit app
     cmds:
       - streamlit run src/rag/simple_faiis/app.py
+
+  mcp:simple:
+    desc: Run simple MCP server with fastmcp dev
+    cmds:
+      - fastmcp dev src/mcp_poc/simple.py
+  mcp:db-bridge:
+    desc: Run database bridge MCP server
+    cmds:
+      - fastmcp dev yo
+  mcp:db-bridge:client:
+    desc: Run Streamlit client for database bridge MCP
+    cmds:
+      - streamlit run src/mcp_poc/db_bridge_app.py

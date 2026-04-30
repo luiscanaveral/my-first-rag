@@ -1,7 +1,7 @@
 import pandas as pd
 from sqlalchemy import create_engine, text
 
-from rag._konstants import *
+from common._konstants import *
 
 from ._common import Document
 

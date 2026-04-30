@@ -1,4 +1,4 @@
-from rag._konstants import *
+from common._konstants import *
 
 from .ingest import *
 

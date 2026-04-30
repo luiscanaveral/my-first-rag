@@ -6,7 +6,7 @@ import faiss
 from openai import OpenAI
 from sentence_transformers import SentenceTransformer
 
-from rag._konstants import *
+from common._konstants import *
 
 client = OpenAI(api_key=OPENAI_API_KEY)
 

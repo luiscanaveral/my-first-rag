@@ -2,20 +2,36 @@
 sentence-transformers
 faiss-cpu
 
-openai
+openai==2.2.0
 
 streamlit
 pandas
 
+#Database
 sqlalchemy 
 faker
 psycopg2-binary 
 pgvector
 
+# Code Formatter
 black
 isort
+pylint
 
-
+# LLMS SDK
 langchain
 langchain_community
-langchain_openai
+langchain-openai==0.3.35
+
+# Model Context Protocol
+fastmcp==2.12.4
+fastmcp[cli]
+mcp==1.17.0
+mcp[cli]==1.17.0
+fastmcp[cli]==2.12.4
+
+#Computer vision
+tensorflow 
+matplotlib 
+numpy 
+scikit-learn

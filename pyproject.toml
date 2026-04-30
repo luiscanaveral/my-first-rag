@@ -7,6 +7,9 @@ dependencies = [
    
 ]
 
+[tool.setuptools.packages.find]
+where = ["src"]
+
 [tool.isort]
 profile = "black"
 line_length = 88

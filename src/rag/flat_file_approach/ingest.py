@@ -4,7 +4,7 @@ import pickle
 import faiss
 from sentence_transformers import SentenceTransformer
 
-from rag._konstants import *
+from common._konstants import *
 
 
 def chunk_text(text, chunk_size=500, overlap=50):

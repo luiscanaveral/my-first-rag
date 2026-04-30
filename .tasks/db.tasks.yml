@@ -1,0 +1,25 @@
+# https://taskfile.dev
+
+version: '3'
+
+tasks:
+  init:
+    desc: Start PostgreSQL database using Docker Compose
+    cmds:
+      - docker compose up -d
+  feed:
+    desc: Feed data into the database vector approach
+    cmds:
+      - export PG_CONN_STRING={{.pg_conn_string}}
+      - "{{.python}} -m rag.db_vector_approach.feed"
+  rebuild:
+    desc: Rebuild and restart the database container
+    cmds:
+      - docker compose down -v
+      - docker compose up -d --build
+      - sleep 10
+      - task: logs
+  logs:
+    desc: View logs from the database container
+    cmds:
+      - docker logs rag-db

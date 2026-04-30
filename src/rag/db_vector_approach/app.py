@@ -2,7 +2,7 @@ import streamlit as st
 from langchain_community.vectorstores import FAISS
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 
-from rag._konstants import *
+from common._konstants import *
 
 # --- Load FAISS index ---
 FAISS_PATH = f"{OUTPUT_DIR}/sql_index/"
