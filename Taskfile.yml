@@ -8,6 +8,7 @@ vars:
   GREETING: Hello, World!
   python: .venv/bin/python
   pip: .venv/bin/pip
+  streamlit: .venv/bin/streamlit
   pg_conn_string: |
     postgresql+psycopg2://{{.db_username}}:{{.db_password}}@{{.db_host}}:{{.db_port}}/{{.db_name}}
 
@@ -16,7 +17,7 @@ includes:
   db:
     dir: ./
     taskfile: .tasks/db.tasks.yml
-  
+
 
 tasks:
   default:
@@ -30,7 +31,7 @@ tasks:
       - "{{.python}} -m venv .venv"
       - "{{.pip}} install --upgrade pip"
       - "{{.pip}} install -r requirements.txt"
-      - echo "Virtual environment created. Run 'source .venv/bin/activate' to activate it." 
+      - echo "Virtual environment created. Run 'source .venv/bin/activate' to activate it."
   format:
     desc: Format code using black and isort
     cmds:
@@ -43,34 +44,32 @@ tasks:
   ff:run:
     desc: Run the flat file RAG approach Streamlit app
     cmds:
-      - streamlit run src/rag/flat_file_approach/app.py
+      - "{{.streamlit}} run src/rag/flat_file_approach/app.py"
   ff:ingest:
     desc: Ingest documents for flat file RAG approach
     cmds:
-      - "{{.python}} -m rag.flat_file_approach.ingest"
+      - "{{.python}} -m rag.flat_file_approach.ingest 2>/dev/null"
   ff:evaluate:
     desc: Evaluate the flat file RAG approach
     cmds:
-      - "{{.python}} -m src.rag.flat_file_approach.evaluate"
+      - "{{.python}} -m rag.flat_file_approach.evaluate 2>/dev/null"
   ff:evaluate_with_rag:
     desc: Evaluate flat file approach with RAG
     cmds:
-      - "{{.python}} src/flat_file_approach/evaluate_with_rag.py"
+      - "{{.python}} -m rag.flat_file_approach.evaluate_with_rag 2>/dev/null"
   mix:ingest:
     desc: Ingest data into PostgreSQL with vector embeddings
     cmds:
       - export PG_CONN_STRING={{.pg_conn_string}}
-      - "{{.python}} -m rag.db_vector_approach.ingest_pipeline"
+      - "{{.python}} -m rag.db_vector_approach.ingest_pipeline 2>/dev/null"
   mix:run:
     desc: Run the database vector RAG approach Streamlit app
     cmds:
-      - streamlit run src/rag/db_vector_approach/app.py
-
+      - "{{.streamlit}} run src/rag/db_vector_approach/app.py"
   simple:run:
     desc: Run the simple FAISS RAG approach Streamlit app
     cmds:
-      - streamlit run src/rag/simple_faiis/app.py
-
+      - "{{.streamlit}} run src/rag/simple_faiis/app.py"
   mcp:simple:
     desc: Run simple MCP server with fastmcp dev
     cmds:
@@ -82,4 +81,4 @@ tasks:
   mcp:db-bridge:client:
     desc: Run Streamlit client for database bridge MCP
     cmds:
-      - streamlit run src/mcp_poc/db_bridge_app.py
+      - "{{.streamlit}} run src/mcp_poc/db_bridge_app.py"
